@@ -1,0 +1,117 @@
+labor_rates:
+  regular_time: 85        # $ per hour (all-in burden)
+  overtime: 127           # $ per hour (1.5x)
+  weekend: 127            # $ per hour (1.5x)
+  double_time: 170        # $ per hour (2x, holidays)
+
+crews:
+  - id: "CREW-001"
+    name: "Framing Crew A"
+    trade: "carpentry"
+    lead: "Mike Torres"
+    size: 8
+    current_assignment: "TASK-009"
+    availability:
+      weekdays: true
+      saturdays: true
+      sundays: false
+    cost_per_day: 5440     # 8 workers × 8 hrs × $85
+
+  - id: "CREW-002"
+    name: "Framing Crew B"
+    trade: "carpentry"
+    lead: "Jake Rivera"
+    size: 6
+    current_assignment: null
+    availability:
+      weekdays: true
+      saturdays: true
+      sundays: true
+    cost_per_day: 4080     # 6 workers × 8 hrs × $85
+    note: "Currently between assignments — available immediately"
+
+  - id: "CREW-003"
+    name: "Concrete Crew A"
+    trade: "concrete"
+    lead: "Carlos Mendez"
+    size: 10
+    current_assignment: null
+    availability:
+      weekdays: true
+      saturdays: false
+      sundays: false
+    cost_per_day: 6800
+
+  - id: "CREW-004"
+    name: "Structural Crew B"
+    trade: "structural"
+    lead: "Tom Walsh"
+    size: 5
+    current_assignment: "TASK-007"
+    availability:
+      weekdays: true
+      saturdays: true
+      sundays: false
+    cost_per_day: 3400
+
+  - id: "CREW-005"
+    name: "Plumbing Crew"
+    trade: "plumbing"
+    lead: "Luis Santos"
+    size: 4
+    current_assignment: "TASK-008"
+    availability:
+      weekdays: true
+      saturdays: true
+      sundays: false
+    cost_per_day: 2720
+
+  - id: "CREW-006"
+    name: "Electrical Crew"
+    trade: "electrical"
+    lead: "Andy Park"
+    size: 4
+    current_assignment: null
+    availability:
+      weekdays: true
+      saturdays: false
+      sundays: false
+    cost_per_day: 2720
+
+equipment:
+  - id: "EQ-001"
+    name: "Tower Crane"
+    type: "crane"
+    capacity_tons: 10
+    current_assignment: "TASK-009"
+    daily_rate: 1800
+    wind_limit_mph: 25
+    available: false
+
+  - id: "EQ-002"
+    name: "Concrete Pump Truck"
+    type: "pump"
+    current_assignment: null
+    daily_rate: 950
+    available: true
+
+  - id: "EQ-003"
+    name: "Scissor Lift #1"
+    type: "aerial"
+    current_assignment: "TASK-007"
+    daily_rate: 280
+    available: false
+
+  - id: "EQ-004"
+    name: "Scissor Lift #2"
+    type: "aerial"
+    current_assignment: null
+    daily_rate: 280
+    available: true
+
+  - id: "EQ-005"
+    name: "Forklift"
+    type: "material-handling"
+    current_assignment: "TASK-009"
+    daily_rate: 350
+    available: false

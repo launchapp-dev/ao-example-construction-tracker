@@ -1,0 +1,116 @@
+subcontractors:
+  - id: "SUB-001"
+    name: "Torres Construction"
+    trade: "carpentry"
+    contact: "Mike Torres"
+    phone: "619-555-0101"
+    email: "mike@torresconstruction.com"
+    contract_value: 580000
+    paid_to_date: 285000
+    current_tasks: ["TASK-009"]
+    scheduled_tasks: ["TASK-010"]
+    crew_size: 8
+    can_add_crew: true
+    max_additional_crew: 4
+    overtime_rate_per_crew_member: 127
+    mobilization_lead_days: 2
+    status: "active"
+
+  - id: "SUB-002"
+    name: "Apex Plumbing"
+    trade: "plumbing"
+    contact: "Luis Santos"
+    phone: "619-555-0102"
+    email: "lsantos@apexplumbing.com"
+    contract_value: 320000
+    paid_to_date: 85000
+    current_tasks: ["TASK-008"]
+    scheduled_tasks: ["TASK-015"]
+    crew_size: 4
+    can_add_crew: true
+    max_additional_crew: 2
+    overtime_rate_per_crew_member: 127
+    mobilization_lead_days: 1
+    status: "active"
+
+  - id: "SUB-003"
+    name: "Volt Electric"
+    trade: "electrical"
+    contact: "Andy Park"
+    phone: "619-555-0103"
+    email: "apark@voltelectric.com"
+    contract_value: 410000
+    paid_to_date: 65000
+    current_tasks: []
+    scheduled_tasks: ["TASK-011"]
+    crew_size: 4
+    can_add_crew: false
+    max_additional_crew: 0
+    overtime_rate_per_crew_member: 127
+    mobilization_lead_days: 5
+    status: "scheduled"
+    note: "Fully booked on another project until TASK-011 mobilization date"
+
+  - id: "SUB-004"
+    name: "Pacific Concrete Co"
+    trade: "concrete"
+    contact: "Carlos Mendez"
+    phone: "619-555-0104"
+    email: "cmendez@pacificconcrete.com"
+    contract_value: 620000
+    paid_to_date: 540000
+    current_tasks: ["TASK-007"]
+    scheduled_tasks: []
+    crew_size: 10
+    can_add_crew: false
+    max_additional_crew: 0
+    mobilization_lead_days: 0
+    status: "winding-down"
+    note: "TASK-007 is the last task on this contract"
+
+  - id: "SUB-005"
+    name: "SkyShield Roofing"
+    trade: "roofing"
+    contact: "Dave Kowalski"
+    phone: "619-555-0105"
+    email: "dave@skyshieldroofing.com"
+    contract_value: 185000
+    paid_to_date: 0
+    current_tasks: []
+    scheduled_tasks: ["TASK-012"]
+    crew_size: 6
+    can_add_crew: true
+    max_additional_crew: 3
+    mobilization_lead_days: 7
+    status: "pre-mobilization"
+
+  - id: "SUB-006"
+    name: "Pacific Drywall"
+    trade: "drywall"
+    contact: "Rosa Kim"
+    phone: "619-555-0106"
+    email: "rkim@pacificdrywall.com"
+    contract_value: 245000
+    paid_to_date: 0
+    current_tasks: []
+    scheduled_tasks: ["TASK-016"]
+    crew_size: 8
+    can_add_crew: true
+    max_additional_crew: 4
+    mobilization_lead_days: 14
+    status: "pre-mobilization"
+
+  - id: "SUB-007"
+    name: "Delta Earthworks"
+    trade: "site-work"
+    contact: "Frank Delgado"
+    phone: "619-555-0107"
+    email: "frank@deltaearthworks.com"
+    contract_value: 195000
+    paid_to_date: 195000
+    current_tasks: []
+    scheduled_tasks: []
+    crew_size: 0
+    can_add_crew: false
+    mobilization_lead_days: 0
+    status: "complete"

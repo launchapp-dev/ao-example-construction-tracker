@@ -1,0 +1,11 @@
+[
+  {
+    "date_found": "2026-03-30",
+    "location": "Building B, Floor 1, Unit 201, Kitchen",
+    "trade": "electrical",
+    "description": "GFCI outlet at kitchen sink not tripping on test — fails GFCI protection test",
+    "priority": "code-violation",
+    "inspector": "Sarah Chen",
+    "photos": ["PL-NEW-gfci-kitchen-2026-0330.jpg"]
+  }
+]

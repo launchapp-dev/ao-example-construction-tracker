@@ -1,0 +1,93 @@
+[
+  {
+    "report_id": "FR-2026-0330-001",
+    "date": "2026-03-30",
+    "submitted_by": "Mike Torres, Superintendent",
+    "task_id": "TASK-009",
+    "task_name": "2nd Floor Framing",
+    "progress_pct": 15,
+    "hours_worked": 64,
+    "crew_size": 8,
+    "weather": {
+      "condition": "partly-cloudy",
+      "high_f": 74,
+      "wind_mph": 10,
+      "rain_in": 0
+    },
+    "issues": [
+      "Lumber delivery delayed 2 hours this morning — short on 2x10 LVL beams, awaiting resupply",
+      "Tower crane had 30-min downtime for routine inspection per OSHA schedule"
+    ],
+    "safety_incidents": [],
+    "photos": [
+      "2nd-floor-framing-east-2026-0330-0900.jpg",
+      "2nd-floor-framing-north-2026-0330-1430.jpg"
+    ],
+    "equipment_used": ["Tower Crane", "Forklift"],
+    "materials_used": {
+      "lumber_2x6_lf": 420,
+      "lumber_2x10_lf": 180,
+      "plywood_4x8_sheets": 48,
+      "hanger_hardware_lbs": 35
+    },
+    "notes": "Good progress despite short delay. On track to complete framing by EOW if material delivery issues resolved tomorrow."
+  },
+  {
+    "report_id": "FR-2026-0330-002",
+    "date": "2026-03-30",
+    "submitted_by": "Tom Walsh, Structural Lead",
+    "task_id": "TASK-007",
+    "task_name": "2nd Floor Structural Deck",
+    "progress_pct": 80,
+    "hours_worked": 40,
+    "crew_size": 5,
+    "weather": {
+      "condition": "partly-cloudy",
+      "high_f": 74,
+      "wind_mph": 10,
+      "rain_in": 0
+    },
+    "issues": [],
+    "safety_incidents": [],
+    "photos": [
+      "structural-deck-pour-2026-0330-1100.jpg"
+    ],
+    "equipment_used": ["Concrete Pump Truck", "Scissor Lift #1"],
+    "materials_used": {
+      "concrete_cy": 28,
+      "rebar_tons": 0.8
+    },
+    "notes": "On schedule. Final 20% pour scheduled for tomorrow morning, cure time through Wednesday."
+  },
+  {
+    "report_id": "FR-2026-0330-003",
+    "date": "2026-03-30",
+    "submitted_by": "Luis Santos, Plumbing Lead",
+    "task_id": "TASK-008",
+    "task_name": "1st Floor Rough Plumbing",
+    "progress_pct": 40,
+    "hours_worked": 32,
+    "crew_size": 4,
+    "weather": {
+      "condition": "partly-cloudy",
+      "high_f": 74,
+      "wind_mph": 10,
+      "rain_in": 0
+    },
+    "issues": [
+      "Discovered conflict with structural drawing — drain line routing conflicts with steel beam BEAM-204",
+      "Need RFI to architect for drain routing revision — estimated 3-day design response"
+    ],
+    "safety_incidents": [],
+    "photos": [
+      "plumbing-1st-floor-east-units-2026-0330.jpg"
+    ],
+    "equipment_used": [],
+    "materials_used": {
+      "pvc_3in_lf": 120,
+      "pvc_4in_lf": 85,
+      "copper_half_in_lf": 210
+    },
+    "notes": "RFI #007 submitted to architect today. Work continues in unaffected areas but TASK-008 progress will stall pending resolution."
+  }
+]

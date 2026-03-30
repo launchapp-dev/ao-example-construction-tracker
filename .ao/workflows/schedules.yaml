@@ -1,0 +1,12 @@
+schedules:
+  - id: daily-progress
+    cron: "0 17 * * 1-5"
+    workflow_ref: daily-monitoring
+    enabled: true
+    description: "Weekdays at 5 PM — process field reports, update schedule, generate daily progress report"
+
+  - id: weekly-stakeholder
+    cron: "0 9 * * 1"
+    workflow_ref: daily-monitoring
+    enabled: true
+    description: "Mondays at 9 AM — full weekly stakeholder report with complete project analysis"

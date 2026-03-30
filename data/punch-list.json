@@ -1,0 +1,84 @@
+{
+  "summary": {
+    "total_open": 3,
+    "by_priority": {
+      "safety": 0,
+      "code-violation": 1,
+      "quality": 1,
+      "cosmetic": 1,
+      "warranty": 0
+    },
+    "by_trade": {
+      "plumbing": 1,
+      "concrete": 1,
+      "carpentry": 1
+    },
+    "overdue_count": 1
+  },
+  "items": [
+    {
+      "item_id": "PL-001",
+      "date_found": "2026-03-28",
+      "location": {
+        "building": "Building A",
+        "floor": "1",
+        "unit": "Unit 104",
+        "room": "Master Bathroom"
+      },
+      "trade": "plumbing",
+      "description": "Hot/cold supply lines reversed at shower valve — confirmed by temperature test",
+      "priority": "code-violation",
+      "assigned_to": "Apex Plumbing",
+      "assigned_subcontractor_id": "SUB-002",
+      "status": "open",
+      "due_date": "2026-03-30",
+      "resolved_date": null,
+      "inspector": "Sarah Chen",
+      "overdue": true,
+      "photos": ["PL-001-supply-lines-2026-0328.jpg"]
+    },
+    {
+      "item_id": "PL-002",
+      "date_found": "2026-03-27",
+      "location": {
+        "building": "Building A",
+        "floor": "1",
+        "unit": "Unit 101",
+        "room": "Garage"
+      },
+      "trade": "concrete",
+      "description": "Garage slab shows hairline crack 6ft long running NE-SW — width 1/16\", no structural concern but verify with EOR",
+      "priority": "quality",
+      "assigned_to": "Pacific Concrete Co",
+      "assigned_subcontractor_id": "SUB-004",
+      "status": "in-progress",
+      "due_date": "2026-04-06",
+      "resolved_date": null,
+      "inspector": "Sarah Chen",
+      "overdue": false,
+      "photos": ["PL-002-slab-crack-2026-0327.jpg"],
+      "notes": "EOR review requested 2026-03-28"
+    },
+    {
+      "item_id": "PL-003",
+      "date_found": "2026-03-29",
+      "location": {
+        "building": "Building A",
+        "floor": "1",
+        "unit": "Unit 102",
+        "room": "Living Room"
+      },
+      "trade": "carpentry",
+      "description": "Window rough opening framing is 1/2\" out of plumb on right side — will affect window installation",
+      "priority": "quality",
+      "assigned_to": "Torres Construction",
+      "assigned_subcontractor_id": "SUB-001",
+      "status": "open",
+      "due_date": "2026-04-05",
+      "resolved_date": null,
+      "inspector": "Mike Torres",
+      "overdue": false,
+      "photos": ["PL-003-window-plumb-2026-0329.jpg"]
+    }
+  ]
+}

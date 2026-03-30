@@ -1,0 +1,89 @@
+default_workflow_ref: daily-monitoring
+
+workflows:
+  - id: daily-monitoring
+    name: "Daily Construction Progress Monitoring"
+    description: "Full daily pipeline: ingest field reports → update schedule → assess delays → resource plan (if needed) → punch list → stakeholder report"
+    phases:
+      - ingest-field-reports
+      - process-reports
+      - update-schedule
+      - assess-delays:
+          on_verdict:
+            on-track:
+              target: process-punch-list
+            minor-delay:
+              target: plan-resources
+            major-delay:
+              target: plan-resources
+            critical:
+              target: plan-resources
+            rework:
+              target: update-schedule
+          max_rework_attempts: 2
+      - plan-resources
+      - process-punch-list
+      - update-punch-list
+      - generate-report
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: daily-monitoring-change-order
+    name: "Daily Monitoring with Change Order Gate"
+    description: "Full daily pipeline with manual approval gate when a change order is required (critical delay verdict)"
+    phases:
+      - ingest-field-reports
+      - process-reports
+      - update-schedule
+      - assess-delays:
+          on_verdict:
+            on-track:
+              target: process-punch-list
+            minor-delay:
+              target: plan-resources
+            major-delay:
+              target: plan-resources
+            critical:
+              target: plan-resources
+            rework:
+              target: update-schedule
+          max_rework_attempts: 2
+      - plan-resources
+      - approve-change-order
+      - process-punch-list
+      - update-punch-list
+      - generate-report
+
+  - id: punch-list-review
+    name: "Punch List Review"
+    description: "Lightweight punch list cycle for inspection days — merge new items, assign, and report"
+    phases:
+      - process-punch-list
+      - update-punch-list
+      - generate-report
+
+  - id: schedule-replan
+    name: "Schedule Replan"
+    description: "Schedule-focused replan triggered by major change events (design change, subcontractor default, force majeure)"
+    phases:
+      - update-schedule
+      - assess-delays:
+          on_verdict:
+            on-track:
+              target: generate-report
+            minor-delay:
+              target: plan-resources
+            major-delay:
+              target: plan-resources
+            critical:
+              target: plan-resources
+            rework:
+              target: update-schedule
+          max_rework_attempts: 2
+      - plan-resources
+      - generate-report

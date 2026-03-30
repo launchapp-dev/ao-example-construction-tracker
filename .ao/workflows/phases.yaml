@@ -1,0 +1,251 @@
+phases:
+  ingest-field-reports:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/ingest-reports.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  process-reports:
+    mode: agent
+    agent: field-intake
+    directive: |
+      Process today's raw field reports from data/field-reports-raw.json.
+
+      Steps:
+      1. Read data/field-reports-raw.json — this contains an array of raw daily field reports
+      2. For each report, extract and normalize:
+         - task_id (validate against config/master-schedule.yaml task IDs)
+         - task_name
+         - progress_pct (0-100 integer)
+         - hours_worked (total crew hours)
+         - crew_size (headcount on site)
+         - weather: {condition, high_f, wind_mph, rain_in}
+         - issues: array of strings (material delays, equipment failures, etc.)
+         - safety_incidents: array (should be empty or escalate immediately if not)
+         - photos: array of filenames
+      3. Flag any reports with missing required fields — include them but mark as "incomplete": true
+      4. Cross-check task IDs — note any that don't match master-schedule.yaml
+      5. Write the cleaned, structured data to data/field-reports-processed.json
+
+      Output format (write to data/field-reports-processed.json):
+      {
+        "processed_date": "YYYY-MM-DD",
+        "report_count": N,
+        "safety_incidents_today": [],
+        "incomplete_reports": [],
+        "reports": [ ... ]
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  update-schedule:
+    mode: agent
+    agent: schedule-analyst
+    directive: |
+      Update the master schedule with today's field progress and run critical path analysis.
+
+      Steps:
+      1. Read data/field-reports-processed.json — today's processed field reports
+      2. Read config/master-schedule.yaml — the full project schedule with all tasks and dependencies
+      3. For each report, update the corresponding task's progress_pct and actual dates
+      4. Run critical path analysis using sequential-thinking:
+         a. Identify all paths from project start to project end
+         b. Calculate total duration for each path
+         c. The longest path is the critical path
+         d. Calculate float for all non-critical activities = (latest start - earliest start)
+         e. Flag tasks with float ≤ 2 days as "near-critical"
+         f. Flag tasks with negative float as "already late"
+      5. Calculate schedule variance for each active task:
+         variance_days = actual_days_spent - planned_days_for_current_progress
+      6. Compute overall SPI = earned_value / planned_value
+      7. Identify cascading impacts: if critical path tasks are late, which downstream tasks are affected?
+      8. Write results to data/schedule-analysis.json
+
+      Output format (write to data/schedule-analysis.json):
+      {
+        "analysis_date": "YYYY-MM-DD",
+        "overall_spi": 0.95,
+        "planned_completion": "YYYY-MM-DD",
+        "projected_completion": "YYYY-MM-DD",
+        "overall_variance_days": N,
+        "critical_path": ["TASK-001", "TASK-005", ...],
+        "near_critical_tasks": [...],
+        "at_risk_tasks": [...],
+        "tasks": [ ... updated task objects with current float, variance, status ]
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  assess-delays:
+    mode: agent
+    agent: delay-assessor
+    directive: |
+      Assess overall project delay status and determine response level.
+
+      Steps:
+      1. Read data/schedule-analysis.json — updated schedule with critical path and variances
+      2. Read data/field-reports-processed.json — today's field reports including weather
+      3. Read config/weather-forecast.yaml — 14-day forecast for the job site
+      4. Use sequential-thinking to systematically evaluate:
+         a. What is the current overall schedule variance in calendar days?
+         b. Is the critical path impacted? By how many days?
+         c. How many delay days are weather-related (excusable) vs contractor-caused?
+         d. Are any contract milestones at risk?
+         e. What is the realistic recovery scenario?
+
+      Apply the four-verdict framework:
+      - on-track: variance < 2 days, no critical path impact
+      - minor-delay: variance 2–5 days, recoverable with overtime/crew additions
+      - major-delay: variance 5–15 days, requires significant reallocation
+      - critical: variance > 15 days OR critical milestone at risk
+      - rework: ONLY if schedule analysis data is incomplete or internally inconsistent
+               (specify exactly what is missing in your reasoning field)
+
+      Write results to data/delay-assessment.json with:
+      - verdict (one of the five options above)
+      - reasoning (detailed explanation of your assessment)
+      - overall_delay_days
+      - critical_path_impact (boolean)
+      - weather_delay_days
+      - non_excusable_delay_days
+      - impacted_tasks (array with task_id, variance_days, cause, recovery_option)
+      - recovery_plan (narrative)
+      - estimated_recovery_cost
+      - change_order_required (boolean)
+      - escalation_required (boolean)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning]
+      valid_verdicts: [on-track, minor-delay, major-delay, critical, rework]
+
+  plan-resources:
+    mode: agent
+    agent: resource-planner
+    directive: |
+      Develop a resource reallocation plan based on the delay assessment.
+
+      Steps:
+      1. Read data/delay-assessment.json — verdict and impacted tasks
+      2. Read config/master-schedule.yaml — current task assignments and crew assignments
+      3. Read config/resources.yaml — crew roster, equipment, labor rates
+      4. Read config/subcontractors.yaml — subcontractor availability and contacts
+      5. Develop recommendations appropriate to the delay verdict:
+
+         For minor-delay:
+         - Identify which critical path tasks need acceleration
+         - Calculate overtime cost for each (rate × additional hours × crew size)
+         - Recommend Saturday/Sunday work if weekdays insufficient
+         - Estimate days recovered per recommendation
+
+         For major-delay:
+         - Identify crews that can be temporarily reallocated from non-critical tasks
+         - Calculate subcontractor acceleration options and costs
+         - Evaluate task resequencing to run work in parallel
+         - Consider bringing in a second subcontractor for critical trade
+
+         For critical:
+         - All above PLUS: draft change order scope with cost estimate
+         - Identify immediate owner notification requirements
+         - List all resources that can be mobilized within 48 hours
+         - Worst-case projected completion with and without intervention
+
+      6. Write to data/resource-plan.json with prioritized recommendations, costs, projected dates
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  process-punch-list:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/process-punch-list.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  update-punch-list:
+    mode: agent
+    agent: punch-list-manager
+    directive: |
+      Review and update the punch list with today's new items and status changes.
+
+      Steps:
+      1. Read data/punch-list.json — current punch list (may be empty if first run)
+      2. Read config/subcontractors.yaml — subcontractor list with trade assignments
+      3. Check data/incoming/punch-list/ for any new punch list items (JSON files)
+      4. For each new item:
+         a. Assign priority: safety, code-violation, quality, cosmetic, or warranty
+         b. Set due_date based on priority (safety=today, code=+2 days, quality=+7 days, cosmetic=CO date)
+         c. Assign responsible_subcontractor from config/subcontractors.yaml based on trade
+         d. Check for duplicates before adding (same location + description)
+      5. Flag overdue items (status is "open" and due_date < today)
+      6. Update status for any items that have been marked resolved in field reports
+      7. Write updated punch-list.json with:
+         - summary stats at top (total_open, by_priority, by_trade, overdue_count)
+         - full items array with all fields
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-report:
+    mode: agent
+    agent: stakeholder-reporter
+    directive: |
+      Generate the comprehensive stakeholder progress report for today's date.
+
+      Steps:
+      1. Read ALL analysis outputs:
+         - data/schedule-analysis.json — schedule status and critical path
+         - data/delay-assessment.json — delay verdict and recovery plan
+         - data/resource-plan.json — resource recommendations and cost impact (may not exist if on-track)
+         - data/punch-list.json — current punch list status
+         - config/master-schedule.yaml — original planned dates for comparison
+      2. Determine RAG status from delay assessment verdict:
+         - on-track → Green
+         - minor-delay → Amber
+         - major-delay or critical → Red
+      3. Build the complete report with all 10 sections (Executive Summary through Photos)
+      4. Include an ASCII Gantt chart for the current 4-week window
+      5. Format today's date as YYYY-MM-DD for the filename
+      6. Write to reports/progress-report-{date}.md
+
+      If resource-plan.json doesn't exist (on-track verdict), skip the Resource Changes section
+      or note "No resource changes — project on track."
+
+      Make the report thorough, professional, and ready to send to a project owner.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  approve-change-order:
+    mode: manual
+    directive: |
+      MANUAL GATE: Change Order Approval Required
+
+      The delay assessor has flagged that a change order is required for this project.
+
+      Review the following before approving or rejecting:
+      1. data/delay-assessment.json — delay details and escalation flag
+      2. data/resource-plan.json — proposed scope and cost impact
+      3. reports/progress-report-{latest}.md — full context
+
+      Decision options:
+      - APPROVE: Proceed with the resource plan as written. Resource planner will finalize
+        subcontractor notifications and schedule adjustments.
+      - REJECT: Deny the change order. Add notes on what modifications are required.
+        The workflow will loop back to resource planning for a revised proposal.
+      - PARTIAL: Approve specific line items only. Note which items are approved.
+
+      This gate must be completed by the project manager or owner within 24 hours.
+      Escalation path: If not completed within 24 hours, notify GC immediately.

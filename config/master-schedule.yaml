@@ -1,0 +1,325 @@
+project:
+  id: "PROJ-2026-001"
+  name: "Riverside Commons — 24-Unit Residential Development"
+  general_contractor: "Apex Construction Group"
+  owner: "Riverside Development LLC"
+  contract_start: "2026-01-15"
+  planned_completion: "2026-08-15"
+  contract_value: 4200000
+  milestones:
+    - id: "MS-001"
+      name: "Foundation Complete"
+      planned_date: "2026-02-28"
+      actual_date: "2026-03-03"
+      variance_days: 3
+      status: "complete"
+    - id: "MS-002"
+      name: "Framing Complete"
+      planned_date: "2026-04-30"
+      actual_date: null
+      variance_days: null
+      status: "in-progress"
+    - id: "MS-003"
+      name: "Rough MEP Complete"
+      planned_date: "2026-05-31"
+      actual_date: null
+      variance_days: null
+      status: "not-started"
+    - id: "MS-004"
+      name: "Drywall Complete"
+      planned_date: "2026-06-30"
+      actual_date: null
+      variance_days: null
+      status: "not-started"
+    - id: "MS-005"
+      name: "Certificate of Occupancy"
+      planned_date: "2026-08-15"
+      actual_date: null
+      variance_days: null
+      status: "not-started"
+
+tasks:
+  - id: "TASK-001"
+    name: "Site Preparation & Grading"
+    trade: "site-work"
+    planned_start: "2026-01-15"
+    planned_end: "2026-01-25"
+    actual_start: "2026-01-15"
+    actual_end: "2026-01-26"
+    progress_pct: 100
+    predecessors: []
+    successors: ["TASK-002", "TASK-003"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Site Crew A"
+    subcontractor: "Delta Earthworks"
+
+  - id: "TASK-002"
+    name: "Underground Utilities"
+    trade: "site-work"
+    planned_start: "2026-01-26"
+    planned_end: "2026-02-05"
+    actual_start: "2026-01-27"
+    actual_end: "2026-02-08"
+    progress_pct: 100
+    predecessors: ["TASK-001"]
+    successors: ["TASK-004"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Site Crew A"
+    subcontractor: "Delta Earthworks"
+
+  - id: "TASK-003"
+    name: "Survey & Layout"
+    trade: "survey"
+    planned_start: "2026-01-20"
+    planned_end: "2026-01-22"
+    actual_start: "2026-01-20"
+    actual_end: "2026-01-22"
+    progress_pct: 100
+    predecessors: ["TASK-001"]
+    successors: ["TASK-004"]
+    float_days: 5
+    is_critical: false
+    assigned_crew: "Survey Team"
+    subcontractor: "Precision Surveyors Inc"
+
+  - id: "TASK-004"
+    name: "Concrete Foundation — Pour & Cure"
+    trade: "concrete"
+    planned_start: "2026-02-09"
+    planned_end: "2026-02-28"
+    actual_start: "2026-02-10"
+    actual_end: "2026-03-03"
+    progress_pct: 100
+    predecessors: ["TASK-002", "TASK-003"]
+    successors: ["TASK-005", "TASK-006"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Concrete Crew A"
+    subcontractor: "Pacific Concrete Co"
+
+  - id: "TASK-005"
+    name: "1st Floor Framing"
+    trade: "carpentry"
+    planned_start: "2026-03-04"
+    planned_end: "2026-03-20"
+    actual_start: "2026-03-05"
+    actual_end: "2026-03-22"
+    progress_pct: 100
+    predecessors: ["TASK-004"]
+    successors: ["TASK-007", "TASK-008"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Framing Crew A"
+    subcontractor: "Torres Construction"
+
+  - id: "TASK-006"
+    name: "Anchor Bolt Inspection"
+    trade: "inspection"
+    planned_start: "2026-03-01"
+    planned_end: "2026-03-02"
+    actual_start: "2026-03-03"
+    actual_end: "2026-03-04"
+    progress_pct: 100
+    predecessors: ["TASK-004"]
+    successors: ["TASK-005"]
+    float_days: 3
+    is_critical: false
+    assigned_crew: "Inspector"
+    subcontractor: "City Building Department"
+
+  - id: "TASK-007"
+    name: "2nd Floor Structural Deck"
+    trade: "structural"
+    planned_start: "2026-03-23"
+    planned_end: "2026-03-28"
+    actual_start: "2026-03-23"
+    actual_end: null
+    progress_pct: 80
+    predecessors: ["TASK-005"]
+    successors: ["TASK-009"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Structural Crew B"
+    subcontractor: "Pacific Concrete Co"
+
+  - id: "TASK-008"
+    name: "1st Floor Rough Plumbing"
+    trade: "plumbing"
+    planned_start: "2026-03-18"
+    planned_end: "2026-04-05"
+    actual_start: "2026-03-20"
+    actual_end: null
+    progress_pct: 40
+    predecessors: ["TASK-005"]
+    successors: ["TASK-015"]
+    float_days: 5
+    is_critical: false
+    assigned_crew: "Plumbing Crew"
+    subcontractor: "Apex Plumbing"
+
+  - id: "TASK-009"
+    name: "2nd Floor Framing"
+    trade: "carpentry"
+    planned_start: "2026-03-29"
+    planned_end: "2026-04-10"
+    actual_start: "2026-03-29"
+    actual_end: null
+    progress_pct: 15
+    predecessors: ["TASK-007"]
+    successors: ["TASK-010", "TASK-011"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Framing Crew A"
+    subcontractor: "Torres Construction"
+
+  - id: "TASK-010"
+    name: "Roof Framing & Sheathing"
+    trade: "carpentry"
+    planned_start: "2026-04-11"
+    planned_end: "2026-04-25"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-009"]
+    successors: ["TASK-012"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Framing Crew A"
+    subcontractor: "Torres Construction"
+
+  - id: "TASK-011"
+    name: "2nd Floor Rough Electrical"
+    trade: "electrical"
+    planned_start: "2026-04-08"
+    planned_end: "2026-04-22"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-009"]
+    successors: ["TASK-016"]
+    float_days: 3
+    is_critical: false
+    assigned_crew: "Electrical Crew"
+    subcontractor: "Volt Electric"
+
+  - id: "TASK-012"
+    name: "Roofing & Waterproofing"
+    trade: "roofing"
+    planned_start: "2026-04-26"
+    planned_end: "2026-05-10"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-010"]
+    successors: ["TASK-013", "TASK-014"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: null
+    subcontractor: "SkyShield Roofing"
+
+  - id: "TASK-013"
+    name: "Exterior Windows & Doors"
+    trade: "windows"
+    planned_start: "2026-05-05"
+    planned_end: "2026-05-20"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-012"]
+    successors: ["TASK-017"]
+    float_days: 2
+    is_critical: false
+    assigned_crew: null
+    subcontractor: "ClearView Windows"
+
+  - id: "TASK-014"
+    name: "Exterior Stucco & Paint"
+    trade: "stucco"
+    planned_start: "2026-05-21"
+    planned_end: "2026-06-15"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-013"]
+    successors: ["TASK-018"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: null
+    subcontractor: "SoCal Stucco"
+
+  - id: "TASK-015"
+    name: "Rough MEP Inspection"
+    trade: "inspection"
+    planned_start: "2026-05-20"
+    planned_end: "2026-05-22"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-008", "TASK-011"]
+    successors: ["TASK-016", "TASK-017"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Inspector"
+    subcontractor: "City Building Department"
+
+  - id: "TASK-016"
+    name: "Insulation & Drywall"
+    trade: "drywall"
+    planned_start: "2026-05-23"
+    planned_end: "2026-06-20"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-015"]
+    successors: ["TASK-017"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: null
+    subcontractor: "Pacific Drywall"
+
+  - id: "TASK-017"
+    name: "Interior Paint"
+    trade: "paint"
+    planned_start: "2026-06-21"
+    planned_end: "2026-07-05"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-016", "TASK-013"]
+    successors: ["TASK-018"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: null
+    subcontractor: "Precision Painters"
+
+  - id: "TASK-018"
+    name: "Flooring & Tile"
+    trade: "flooring"
+    planned_start: "2026-07-06"
+    planned_end: "2026-07-25"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-017", "TASK-014"]
+    successors: ["TASK-019"]
+    float_days: 0
+    is_critical: true
+    assigned_crew: null
+    subcontractor: "Tile Masters"
+
+  - id: "TASK-019"
+    name: "Final Punch List & CO Inspection"
+    trade: "inspection"
+    planned_start: "2026-07-26"
+    planned_end: "2026-08-15"
+    actual_start: null
+    actual_end: null
+    progress_pct: 0
+    predecessors: ["TASK-018"]
+    successors: []
+    float_days: 0
+    is_critical: true
+    assigned_crew: "Inspector"
+    subcontractor: "City Building Department"
